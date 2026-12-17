@@ -35,7 +35,7 @@ Then open http://localhost:5174.
 
 ## Deploy
 
-Hosted on Vercel:
+Hosted on Vercel, connected to this repo: every push to `main` deploys to production automatically. To deploy from a local copy without pushing:
 
 ```bash
 npx vercel deploy --prod
