@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CBR What’s On — summer school holidays</title>
+  <meta name="description" content="Browse and filter what’s on in Canberra these summer school holidays.">
+  <meta name="theme-color" content="#48247d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CBR What’s On">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">CBR <span>What’s On</span></div>
+      <div class="brand-sub">Things to do in Canberra</div>
+      <button class="about-btn" data-about aria-haspopup="dialog">About &amp; feedback</button>
+    </div>
+    <div class="search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="sr-only">Search events</label>
+      <input id="q" type="search" placeholder="Search events, venues, suburbs" autocomplete="off" enterkeyhint="search">
+      <button class="filter-btn" id="openFilters" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filters <span class="count" id="filterCount"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="discover">
+    <section class="edition">
+      <h1 id="editionTitle">What’s on these summer school holidays</h1>
+      <p>From <a id="sourceLink" href="#" target="_blank" rel="noopener">Our CBR, 14 December 2026</a> · free and ticketed things to do for kids, teens and families.</p>
+    </section>
+
+    <div class="chips" id="quickChips" aria-label="Quick filters"></div>
+    <p class="section-label">Where</p>
+    <div class="chips" id="regionChips" aria-label="Filter by district"></div>
+
+    <div class="results-bar">
+      <div><strong id="resultCount"></strong> <button class="clear-link" id="clearAll" hidden>Clear all</button></div>
+      <label><span class="sr-only">Sort by</span>
+        <select id="sort">
+          <option value="soon">Soonest</option>
+          <option value="ending">Ending soon</option>
+          <option value="az">A–Z</option>
+          <option value="free">Free first</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+
+    <section class="more" id="moreLinks">
+      <h2>More from Our CBR</h2>
+      <div class="guide-rail" id="related"></div>
+    </section>
+    <p class="foot">Event details come from Our CBR and each organiser’s website. Always check times, prices and bookings with the organiser.</p>
+    <p class="foot disclaimer">A personal project by <a href="https://kristinenga.com" target="_blank" rel="noopener">Kristine Nga</a>. Not affiliated with or endorsed by the ACT Government or Our CBR. <button class="clear-link" data-about>About &amp; feedback</button></p>
+  </main>
+
+  <main id="saved" hidden>
+    <section class="edition">
+      <h1>Saved</h1>
+      <p class="saved-note"><strong>Saved on this phone only.</strong> Your saves stay private in this browser. They don’t sync to other devices, and clearing your browsing data removes them.</p>
+    </section>
+    <div class="grid" id="savedGrid" style="padding-top:14px"></div>
+  </main>
+
+  <main id="guides" hidden>
+    <section class="edition">
+      <h1>Our CBR guides</h1>
+      <p>Guides from Our CBR, rebuilt so you can filter by district, age and more.</p>
+    </section>
+    <div class="guide-list" id="guideList"></div>
+    <p class="foot disclaimer">A personal project by <a href="https://kristinenga.com" target="_blank" rel="noopener">Kristine Nga</a>. Not affiliated with or endorsed by the ACT Government or Our CBR. <button class="clear-link" data-about>About &amp; feedback</button></p>
+  </main>
+
+  <main id="guide" hidden></main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button data-tab="discover" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+      Discover
+    </button>
+    <button data-tab="guides">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6"/></svg>
+      Guides
+    </button>
+    <button data-tab="saved">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <span>Saved <span class="badge" id="savedBadge"></span></span>
+    </button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+
+  <section class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="filterTitle">Filters</h2>
+      <button class="icon-btn" data-close aria-label="Close filters">✕</button>
+    </div>
+    <div class="sheet-body" id="filterBody"></div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="resetFilters">Reset</button>
+      <button class="btn" data-close id="showResults">Show results</button>
+    </div>
+  </section>
+
+  <section class="sheet detail" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="sheet-body" id="detailBody"></div>
+    <div class="sheet-foot" id="detailFoot"></div>
+  </section>
+
+  <section class="sheet" id="aboutSheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="aboutTitle">About &amp; feedback</h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body about">
+      <p><strong>CBR What’s On</strong> is a personal project by <a href="https://kristinenga.com" target="_blank" rel="noopener">Kristine Nga</a>. It makes it easier to find things to do around Canberra and in your suburb.</p>
+      <ul class="bul">
+        <li><strong>Not an official ACT Government site.</strong> It isn’t affiliated with or endorsed by the ACT Government or Our CBR.</li>
+        <li><strong>Where the information comes from:</strong> stories published on <a href="https://www.act.gov.au/our-canberra" target="_blank" rel="noopener">Our CBR</a> and the websites they link to. Dates, prices and venues can change, so always check with the organiser before you go.</li>
+        <li><strong>Your saves stay on this phone.</strong> There are no accounts, and what you save isn’t sent anywhere.</li>
+      </ul>
+
+      <h3>Send feedback</h3>
+      <form id="feedbackForm" class="fb-form">
+        <label>Your name <input type="text" id="fbName" autocomplete="name" placeholder="Jane Smith"></label>
+        <label><span>Email <span class="opt">(optional)</span></span> <input type="email" id="fbEmail" autocomplete="email" placeholder="jane@example.com"></label>
+        <fieldset>
+          <legend>What do you think?</legend>
+          <div class="fb-reactions">
+            <label><input type="radio" name="fbReaction" value="Love it"> Love it</label>
+            <label><input type="radio" name="fbReaction" value="Interesting"> Interesting</label>
+            <label><input type="radio" name="fbReaction" value="Has potential"> Has potential</label>
+            <label><input type="radio" name="fbReaction" value="I'd use this"> I’d use this</label>
+          </div>
+        </fieldset>
+        <label>Your thoughts <textarea id="fbMessage" rows="4" required placeholder="What’s useful? What’s missing or wrong? What would you love to see next?"></textarea></label>
+        <button type="submit" class="btn" id="fbSubmit">Send feedback</button>
+        <p class="fb-note">Responses go to a private Google Sheet. No spam, ever.</p>
+      </form>
+      <p class="fb-success" id="fbSuccess" hidden>Thanks for the feedback, it genuinely helps. ✦</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="data/events.js?v=17"></script>
+  <script src="data/guides.js?v=17"></script>
+  <script src="data/guides2.js?v=17"></script>
+  <script src="app.js?v=17"></script>
+</body>
+</html>
