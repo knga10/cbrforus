@@ -300,6 +300,7 @@ legend { font-family: var(--head); font-weight: 700; font-size: 15px; margin-bot
 .foot.disclaimer { border-top: 1px solid var(--line, #dde3e8); padding-top: 14px; margin-top: 4px; }
 .foot.disclaimer .clear-link { font-size: 13px; padding: 0 2px; }
 .saved-note { background: var(--white); border-left: 4px solid var(--purple); padding: 8px 12px; border-radius: 6px; }
+.updated { white-space: nowrap; opacity: .8; }
 .about p, .about li { font-size: 15px; line-height: 1.5; }
 .about h3 { font-family: var(--head); margin: 22px 0 10px; }
 .fb-form { display: grid; gap: 14px; }

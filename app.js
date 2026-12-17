@@ -387,7 +387,7 @@
         <p>${esc(e.summary)}</p>
         ${e.details.length ? `<h3>What’s on</h3><ul class="bul">${e.details.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${linksBlock([{ label: e.linkLabel, url: e.url }, ...(e.extraLinks || [])])}
-        <p class="source-note">Listed in <a href="${SRC.url}" target="_blank" rel="noopener">${esc(SRC.publisher)}: ${esc(SRC.title)}</a>. Check details with the organiser before you go.</p>
+        <p class="source-note">Listed in <a href="${(e.source || SRC).url}" target="_blank" rel="noopener">${esc(SRC.publisher)}: ${esc((e.source || SRC).title)}</a>. Check details with the organiser before you go.</p>
       </div>`;
     footer({ cal: fixed, primary: { label: guideFor(e.url) ? "Open guide" : e.linkLabel, url: e.url } });
     openSheet("#detailSheet");
@@ -585,7 +585,8 @@
   window.addEventListener("hashchange", route);
 
   /* ---------- Boot ---------- */
-  $("#sourceLink").href = SRC.url;
+  // "Updated" date from the last Our CBR refresh (window.UPDATED in data/events.js).
+  if (window.UPDATED) document.querySelectorAll("[data-updated]").forEach(el => { el.textContent = fmt(new Date(window.UPDATED + "T00:00:00"), { day: "numeric", month: "long", year: "numeric" }); });
   // Our CBR related stories: rebuilt guides open in the app; others link out.
   $("#related").innerHTML = T.related.map(l => {
     const g = GUIDES.find(x => x.id === guideFor(l.url));

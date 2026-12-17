@@ -16,6 +16,12 @@ window.SOURCE = {
 const HOLS_START = "2026-12-18";
 const HOLS_END = "2027-01-31";
 
+// Last refresh from Our CBR (shown in the app). Update on every refresh; see REFRESH.md.
+window.UPDATED = "2026-12-17";
+
+// Events added after the first article carry their own Our CBR source.
+const OURCBR = (title, path) => ({ title, url: "https://www.act.gov.au/our-canberra/latest-news/" + path });
+
 window.EVENTS = [
   {
     id: "nma-warriors",
@@ -319,12 +325,14 @@ window.EVENTS = [
   {
     id: "nye",
     title: "New Year’s Eve at Lake Burley Griffin",
-    venue: "Lake Burley Griffin", suburb: "Central Canberra", region: "central",
-    summary: "Ring in 2027 by the lake.",
-    details: [],
-    url: "https://nye.events.canberra.com.au/", linkLabel: "See event",
+    venue: "Lake Burley Griffin foreshore", suburb: "Central Canberra", region: "central",
+    summary: "Ring in 2027 by the lake with two fireworks shows launched from Central Basin, set to a Mix 106.3 soundtrack. Free community event.",
+    details: ["Family-friendly fireworks at 9 pm, then again at midnight", "Celebration hubs from 6 pm at Rond Terrace, Ferry Gate and John Dunmore Lang Place", "Local DJs, family entertainment, food and drink, toilets and first aid at each hub", "Bring a picnic or buy from local vendors", "Free buses and light rail from 5 pm, plus event shuttles from 6 pm"],
+    url: "https://nye.events.canberra.com.au/", linkLabel: "Plan your visit",
+    extraLinks: [{ label: "Getting to the event", url: "https://nye.events.canberra.com.au/plan-your-visit/getting-to-the-event" }],
+    source: OURCBR("New Year’s Eve celebrations announced", "2026/december/new-years-eve-celebrations-announced"),
     price: "free", ages: ["family", "kids", "teens"], type: "festival", interests: ["performance"],
-    indoor: false, start: "2026-12-31", end: "2026-12-31", dateNote: "Thu 31 December"
+    indoor: false, start: "2026-12-31", end: "2026-12-31", dateNote: "Thu 31 December, from 6 pm"
   },
   {
     id: "flight-drones",
@@ -339,6 +347,162 @@ window.EVENTS = [
     ],
     price: "free", ages: ["family", "kids", "teens"], type: "festival", interests: ["tech", "performance"],
     indoor: false, start: "2027-01-25", end: "2027-01-26", dateNote: "25–26 January"
+  },
+
+  /* ---- Refresh 17 December 2026: from newer Our CBR stories ---- */
+  {
+    id: "garema-carols",
+    title: "Garema Sessions: Christmas carols",
+    venue: "Garema Place", suburb: "Civic", region: "central",
+    summary: "Live carols by professional choirs next to Canberra’s giant Christmas tree.",
+    details: ["Friday evening, 5–7 pm", "Snap a photo with the Christmas tree in Garema Place"],
+    url: "https://www.inthecity.com.au/whats-on/garema-sessions", linkLabel: "See sessions",
+    source: OURCBR("Celebrate the festive season in the city", "2026/december/celebrate-the-festive-season-in-the-city"),
+    price: "free", ages: ["family", "kids", "toddler"], type: "show", interests: ["performance"],
+    indoor: false, start: "2026-12-18", end: "2026-12-18", dateNote: "Fri 18 December, 5–7 pm"
+  },
+  {
+    id: "merry-go-round",
+    title: "Free merry-go-round rides",
+    venue: "Merry-Go-Round, Petrie Plaza", suburb: "Civic", region: "central",
+    summary: "Take a spin on the city’s iconic merry-go-round for free in the lead-up to Christmas. Claim a free ride ticket online first.",
+    details: ["10 am – 4 pm Saturday to Thursday", "10 am – 7 pm Fridays"],
+    url: "https://www.inthecity.com.au/free-merry-go-round", linkLabel: "Get your free ride",
+    source: OURCBR("Celebrate the festive season in the city", "2026/december/celebrate-the-festive-season-in-the-city"),
+    price: "free", ages: ["toddler", "kids", "family"], type: "experience", interests: ["active"],
+    indoor: false, start: "2026-12-01", end: "2026-12-24", dateNote: "Until 24 December"
+  },
+  {
+    id: "sly-fox",
+    title: "Sly Fox Market at Emu Bank",
+    venue: "Emu Bank", suburb: "Belconnen", region: "belconnen",
+    summary: "Not strictly a Christmas market, but a great spot to tick off your gift list and chat with the local makers. Free entry, dog-friendly.",
+    details: ["10 am – 3 pm", "Outdoors by the lake"],
+    url: "https://www.marketsguide.com.au/markets/sly-fox-market-at-emu-bank", linkLabel: "Market details",
+    source: OURCBR("Your guide to Canberra’s Christmas markets", "2026/november/your-guide-to-canberras-christmas-markets"),
+    price: "free", ages: ["family"], type: "festival", interests: ["art"],
+    indoor: false, start: "2026-12-19", end: "2026-12-19", dateNote: "Sat 19 December, 10 am – 3 pm"
+  },
+  {
+    id: "calwell-xmas",
+    title: "Christmas at Calwell Market",
+    venue: "Calwell Shopping Centre", suburb: "Calwell", region: "tuggeranong",
+    summary: "Festive cheer, last-minute gift ideas and an end-of-year community feel. Free entry.",
+    details: ["9 am – 2 pm", "Indoor and outdoor stalls"],
+    url: "https://www.facebook.com/events/2092921927930335", linkLabel: "Event page",
+    source: OURCBR("Your guide to Canberra’s Christmas markets", "2026/november/your-guide-to-canberras-christmas-markets"),
+    price: "free", ages: ["family"], type: "festival", interests: ["art"],
+    indoor: null, start: "2026-12-19", end: "2026-12-19", dateNote: "Sat 19 December, 9 am – 2 pm"
+  },
+  {
+    id: "haig-xmas",
+    title: "Haig Park Christmas Markets",
+    venue: "Haig Park", suburb: "Braddon", region: "central",
+    summary: "Over 100 stalls of decorations, gifts and Christmas treats, plus carols and live music in the Christmas Picnic Zone. Free entry, dog-friendly.",
+    details: ["Free Santa photos and letters to Santa", "Christmas crafts, lawn games, face painting and bubbles", "8 am – 2 pm"],
+    url: "https://events.canberra.com.au/whats-on/652dc63e1f77fae26117a42c/the-haig-park-christmas-markets", linkLabel: "Event details",
+    source: OURCBR("Your guide to Canberra’s Christmas markets", "2026/november/your-guide-to-canberras-christmas-markets"),
+    price: "free", ages: ["family", "kids", "toddler"], type: "festival", interests: ["art"],
+    indoor: false, start: "2026-12-20", end: "2026-12-20", dateNote: "Sun 20 December, 8 am – 2 pm"
+  },
+  {
+    id: "obd-xmas",
+    title: "Old Bus Depot Christmas Markets",
+    venue: "Old Bus Depot Markets", suburb: "Kingston", region: "central",
+    summary: "Holiday handicrafts, gifts, gourmet treats and local produce under one roof. Free entry.",
+    details: ["Family and pet photos with Santa", "Gift wrapping for a gold coin donation to charity", "9:30 am – 2:30 pm"],
+    url: "https://events.canberra.com.au/whats-on/6aa21c8a2c69f05c77bb0034/old-bus-depot-christmas-markets", linkLabel: "Event details",
+    source: OURCBR("Your guide to Canberra’s Christmas markets", "2026/november/your-guide-to-canberras-christmas-markets"),
+    price: "free", ages: ["family"], type: "festival", interests: ["art"],
+    indoor: true, start: "2026-12-20", end: "2026-12-20", dateNote: "Sun 20 December, 9:30 am – 2:30 pm"
+  },
+  {
+    id: "cmag-greetings",
+    title: "Greetings From Canberra: Wish You Were Here!",
+    venue: "Canberra Museum and Gallery (CMAG)", suburb: "Civic", region: "central",
+    summary: "A free exhibition on 100 years of Canberra tourism, from the ‘Cuddle ’n’ Bubble’ hotel sign to Canberry Fair memorabilia.",
+    details: ["Step inside a replica hot air balloon basket", "Revisit paddle boating on Lake Burley Griffin", "Familiar landmarks and forgotten attractions"],
+    url: "https://www.cmag.com.au/exhibitions/greetings-from-canberra-wish-you-were-here", linkLabel: "Plan your visit",
+    source: OURCBR("Canberra’s summer of art and culture", "2026/december/canberras-summer-of-art-and-culture"),
+    price: "free", ages: ["family", "kids", "teens"], type: "exhibition", interests: ["history"],
+    indoor: true, start: "2026-12-12", end: "2027-10-31", dateNote: "Until 31 October 2027"
+  },
+  {
+    id: "holden-rear-vision",
+    title: "Rear vision: the Holden collection",
+    venue: "National Archives of Australia", suburb: "Parkes", region: "central",
+    summary: "Trace Holden’s journey from a 19th-century saddlery to its last days, and how the brand shaped Australia. Only a few weeks left.",
+    details: ["Open daily 9 am – 5 pm", "Daily gallery talks"],
+    url: "https://www.naa.gov.au/visit-us/events-and-exhibitions/rear-vision-holden-collection", linkLabel: "Plan your visit",
+    source: OURCBR("The Canberra car-lover’s events guide", "2026/december/the-canberra-car-lovers-events-guide"),
+    price: "free", ages: ["family", "teens"], type: "exhibition", interests: ["history"],
+    indoor: true, start: "2026-06-12", end: "2027-01-31", dateNote: "Until 31 January"
+  },
+  {
+    id: "full-throttle",
+    title: "Full Throttle",
+    venue: "National Gallery of Australia", suburb: "Parkes", region: "central",
+    summary: "Cars as artworks on wheels. Inspired by Mad Max, this exhibition brings together artists who challenge the myths built around cars – from ceramic Holdens to giant woven Toyotas.",
+    details: [],
+    url: "https://nga.gov.au/exhibitions/full-throttle", linkLabel: "Exhibition details",
+    source: OURCBR("The Canberra car-lover’s events guide", "2026/december/the-canberra-car-lovers-events-guide"),
+    price: "check", ages: ["family", "teens"], type: "exhibition", interests: ["art"],
+    indoor: true, start: "2026-12-01", end: "2027-04-11", dateNote: "Until 11 April 2027"
+  },
+  {
+    id: "summernats",
+    title: "Street Machine Summernats 39",
+    venue: "Exhibition Park in Canberra (EPIC)", suburb: "Mitchell", region: "gungahlin",
+    summary: "Australia’s biggest horsepower party: burnouts, cruising, show cars and non-stop entertainment, plus big-name concerts on Friday and Saturday night.",
+    details: ["Friday: The Veronicas, Birds of Tokyo and Playlunch", "Saturday: Sneaky Sound System and Mashd N Kutcher", "Hot Wheels stunt shows, traders and Mulletfest", "Season passes cover all four days and both concerts"],
+    url: "https://summernats.com.au", linkLabel: "Buy passes",
+    source: OURCBR("Program expands for Summernats 2027", "2026/december/program-expands-for-summernats-2027"),
+    price: "paid", ages: ["teens", "family"], type: "festival", interests: ["performance", "tech"],
+    indoor: false, start: "2027-01-07", end: "2027-01-10", dateNote: "7–10 January"
+  },
+  {
+    id: "braddon-fringe",
+    title: "Braddon Fringe Festival",
+    venue: "Lonsdale Street", suburb: "Braddon", region: "central",
+    summary: "Summernats’ free, family-friendly little sibling: some of the festival’s best cars take over the streets of Braddon. No tickets needed.",
+    details: ["5–11 pm each night", "All ages"],
+    url: "https://summernats.com.au/fringe", linkLabel: "About the Fringe",
+    source: OURCBR("The Canberra car-lover’s events guide", "2026/december/the-canberra-car-lovers-events-guide"),
+    price: "free", ages: ["family", "kids", "teens"], type: "festival", interests: ["tech"],
+    indoor: false, start: "2027-01-07", end: "2027-01-09", dateNote: "7–9 January, 5–11 pm"
+  },
+  {
+    id: "enlighten",
+    title: "Enlighten Festival 2027",
+    venue: "National Triangle and beyond", suburb: "Parkes", region: "central",
+    summary: "Eleven nights of large-scale projections on Canberra’s best-known buildings, plus performances, live music, food and after-dark experiences.",
+    details: ["Projections on Parliament House, the National Library, Old Parliament House and Questacon", "New works by Del Kathryn Barton and Margaret Dodd", "Parliament House marks 100 years of Parliament in Canberra with student artworks", "Full program to be released at enlightencanberra.com"],
+    url: "https://enlightencanberra.com", linkLabel: "Festival website",
+    source: OURCBR("Enlighten to return in 2027", "2026/november/enlighten-to-return-in-2027"),
+    price: "check", ages: ["family", "kids", "teens"], type: "festival", interests: ["art", "performance"],
+    indoor: false, start: "2027-02-26", end: "2027-03-08", dateNote: "26 February – 8 March"
+  },
+  {
+    id: "symphony-park",
+    title: "Symphony in the Park with Vera Blue",
+    venue: "Commonwealth Park", suburb: "Parkes", region: "central",
+    summary: "ARIA-nominated Vera Blue joins the Canberra Symphony Orchestra for a free outdoor concert, part of Enlighten.",
+    details: [],
+    url: "https://enlightencanberra.com", linkLabel: "Enlighten program",
+    source: OURCBR("Enlighten to return in 2027", "2026/november/enlighten-to-return-in-2027"),
+    price: "free", ages: ["family", "kids", "teens"], type: "show", interests: ["performance"],
+    indoor: false, start: "2027-03-07", end: "2027-03-07", dateNote: "Sun 7 March"
+  },
+  {
+    id: "skyfire",
+    title: "Skyfire 2027",
+    venue: "Lake Burley Griffin", suburb: "Central Canberra", region: "central",
+    summary: "A 20-minute fireworks show set to music, with more than 40,000 effects and RAAF displays. Head down early for activities, food trucks, markets and live entertainment.",
+    details: ["Fireworks start at 8:30 pm", "Transport, traffic and road closure details to come"],
+    url: "https://www.act.gov.au/our-canberra/latest-news/2026/november/skyfire-to-return-in-2027", linkLabel: "Read on Our CBR",
+    source: OURCBR("Skyfire to return in 2027", "2026/november/skyfire-to-return-in-2027"),
+    price: "check", ages: ["family", "kids", "teens"], type: "festival", interests: ["performance"],
+    indoor: false, start: "2027-03-13", end: "2027-03-13", dateNote: "Sat 13 March, 8:30 pm"
   }
 ];
 
